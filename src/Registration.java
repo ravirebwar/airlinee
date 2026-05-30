@@ -1,5 +1,6 @@
 
 import java.awt.Color;
+import javax.swing.JOptionPane;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -11,7 +12,8 @@ import java.awt.Color;
  * @author DELL
  */
 public class Registration extends javax.swing.JFrame {
-    
+    public static String savedUsername;
+public static String savedPassword;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Registration.class.getName());
 
     /**
@@ -217,16 +219,19 @@ public class Registration extends javax.swing.JFrame {
 
     private void rActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rActionPerformed
         // TODO add your handling code here:
-        
+        String username = jTextField1.getText();
         String password=new String(pas.getPassword());
         String cpassword=new String(cpas.getPassword());
         
             if(cpassword.equals(password)){
+                     savedUsername = username;
+        savedPassword = password;
          login d=new login();
          d.setVisible(true);
          this.dispose();}
             else{
-                javax.swing.JOptionPane.showMessageDialog(this,"password dont match");
+                
+                javax.swing.JOptionPane.showMessageDialog(null,"password dont match ","Error Message",JOptionPane.ERROR_MESSAGE);
             }
     }//GEN-LAST:event_rActionPerformed
 

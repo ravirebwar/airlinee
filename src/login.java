@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-
+import javax.swing.JOptionPane;
 /**
  *
  * @author DELL
@@ -203,9 +203,21 @@ public class login extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
+        String username = n.getText();
+    String password = new String(jPasswordField1.getPassword());
+
+   
+    if (username.equals(Registration.savedUsername) &&
+        password.equals(Registration.savedPassword)) {
         maindashboard gg=new maindashboard();
         gg.setVisible(true);
-        this.dispose();
+        this.dispose();}else{
+        JOptionPane.showMessageDialog(null,
+                "Invalid username or password",
+                "Login Error",
+                JOptionPane.ERROR_MESSAGE);
+    }
+    
         
     }//GEN-LAST:event_jButton1ActionPerformed
 
